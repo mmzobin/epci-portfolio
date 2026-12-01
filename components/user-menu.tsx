@@ -73,16 +73,16 @@ export function UserMenu({ user }: { user: HeaderUser }) {
     >
       <Link
         href="/profile"
-        className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 p-0.5 pl-0.5 pr-2 outline-none ring-1 ring-white/20 transition duration-150 hover:-translate-y-0.5 hover:border-limeball/40 hover:bg-white/10 hover:ring-limeball/50 focus-visible:ring-2 focus-visible:ring-limeball/70 focus-visible:ring-offset-2 focus-visible:ring-offset-court-dark active:translate-y-0 active:scale-95"
+        className="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-[#141a17] p-0.5 pr-2 outline-none transition hover:bg-[#1c2420] focus-visible:ring-2 focus-visible:ring-limeball/70 active:scale-95"
         aria-label={`Открыть профиль пользователя ${fullName}`}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         data-testid="avatar-menu-button"
       >
         <PlayerAvatar photoUrl={user.photoUrl} name={user.name} lastName={user.lastName} size="sm" />
-        <span className="text-[10px] leading-none text-white/65" aria-hidden="true">
-          ▼
-        </span>
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-white/60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </Link>
 
       {shouldRenderMenu ? (

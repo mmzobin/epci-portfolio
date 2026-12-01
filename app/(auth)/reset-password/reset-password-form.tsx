@@ -120,7 +120,7 @@ export function ResetPasswordForm({ isConfigured }: { isConfigured: boolean }) {
 
   return (
     <>
-      <p className={`mt-3 rounded-lg border p-3 text-sm font-medium ${status === "success" ? "border-green-200 bg-green-50 text-green-800" : status === "error" ? "border-red-200 bg-red-50 text-red-800" : "border-line bg-court-soft text-ink/70"}`}>
+      <p className={`mt-3 rounded-lg border p-3 text-sm font-medium ${status === "success" ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" : status === "error" ? "border-rose-400/30 bg-rose-500/10 text-rose-300" : "border-line bg-court-soft text-ink/70"}`}>
         {message}
       </p>
       {status === "ready" ? (

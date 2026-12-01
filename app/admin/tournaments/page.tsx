@@ -56,31 +56,32 @@ export default async function AdminTournamentsPage({ searchParams }: { searchPar
         <CityClubSelect clubs={clubs} cityTestId="tournament-city" clubTestId="tournament-club" />
         <Field name="courts" label={t("at.courts")} type="number" defaultValue="1" testId="tournament-courts" />
         <div className="flex items-end lg:col-span-3">
-          <SubmitButton className="epci-btn-primary w-full py-2.5" label={t("at.create")} testId="tournament-create" />
+          <SubmitButton className="epci-cta epci-cta-lime min-h-[44px] w-full rounded-full text-sm" label={t("at.create")} testId="tournament-create" />
         </div>
       </form>
 
-      <div className="epci-table" data-testid="admin-tournaments">
-        <div className="epci-table-head grid grid-cols-[1fr_auto_auto] gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_6rem]">
-          <span>{t("at.col_tournament")}</span>
-          <span className="hidden md:block">{t("at.col_date")}</span>
-          <span>{t("at.col_status")}</span>
-          <span>{t("at.col_players")}</span>
-          <span>{t("at.col_action")}</span>
-        </div>
+      {/* Cards, not a table (design shared with the production app). */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3" data-testid="admin-tournaments">
         {tournaments.map((tournament) => (
-          <div key={tournament.id} className="epci-table-row grid grid-cols-[1fr_auto_auto] items-center gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_6rem]" data-testid={`admin-tournament-${tournament.title}`}>
-            <div>
-              <p className="font-black">{tournament.title}</p>
-              <p className="text-ink/55">{[tournament.city, tournament.club].filter(Boolean).join(" · ") || t("tour.location_tbd")}</p>
+          <article key={tournament.id} className="epci-tile flex flex-col gap-3 text-white" data-testid={`admin-tournament-${tournament.title}`}>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-limeball/90">
+                  {tournament.startsAt ? formatDate(tournament.startsAt, lang) : t("at.date_not_set")}
+                </p>
+                <p className="mt-1 truncate text-lg font-extrabold leading-tight">{tournament.title}</p>
+                <p className="mt-0.5 truncate text-sm text-white/60">{[tournament.city, tournament.club].filter(Boolean).join(" · ") || t("tour.location_tbd")}</p>
+              </div>
+              <StatusBadge type="tournament" status={tournament.status} lang={lang} />
             </div>
-            <span className="hidden text-ink/60 md:block">{tournament.startsAt ? formatDate(tournament.startsAt, lang) : t("at.date_not_set")}</span>
-            <StatusBadge type="tournament" status={tournament.status} lang={lang} />
-            <span>{tournament.participants.length}</span>
-            <Link className="epci-btn-secondary px-3 py-2" href={`/admin/tournaments/${tournament.id}`} data-testid={`manage-tournament-${tournament.title}`}>
+            <div className="epci-tile-inset flex items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-white/60">{t("at.col_players")}</span>
+              <span className="epci-led text-lg leading-none">{tournament.participants.length}</span>
+            </div>
+            <Link className="epci-cta epci-cta-dark min-h-[44px] rounded-full px-4 text-sm" href={`/admin/tournaments/${tournament.id}`} data-testid={`manage-tournament-${tournament.title}`}>
               {t("at.manage")}
             </Link>
-          </div>
+          </article>
         ))}
         {!tournaments.length ? <EmptyState message={t("tour.no_tournaments")} className="m-4" /> : null}
       </div>

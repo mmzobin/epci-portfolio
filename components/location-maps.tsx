@@ -52,7 +52,7 @@ export function LocationMaps({ city, address, className = "" }: { city?: string;
               key={name}
               type="button"
               onClick={() => go(urls[name])}
-              className="inline-flex items-center rounded-full border border-line bg-white px-2.5 py-1 text-xs font-bold text-ink/70 transition hover:border-court/40 hover:text-court"
+              className="inline-flex items-center rounded-full border border-line bg-[#0e1311] px-2.5 py-1 text-xs font-bold text-ink/70 transition hover:border-court/40 hover:text-court"
               data-testid={`map-open-${name}`}
             >
               {name}

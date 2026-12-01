@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
+import { BottomNav } from "@/components/bottom-nav";
 import { HeaderManageMenu } from "@/components/header-manage-menu";
 import { HeaderNavLink } from "@/components/header-nav-link";
 import { LangToggle } from "@/components/lang-toggle";
@@ -25,48 +26,53 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#07150d"
+  themeColor: "#090d0b"
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   const { lang, t } = getT();
+  const canManage = Boolean(user && ["ORGANIZER", "ADMIN"].includes(user.role));
 
   return (
     <html lang={lang}>
       <head>
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
       </head>
-      <body>
+      <body className={`flex min-h-dvh flex-col ${user ? "has-bottom-nav" : ""}`}>
         <LangProvider initialLang={lang}>
         <TelegramProvider authenticated={Boolean(user)} />
+        {/* Header: wordmark, section chips with icons on desktop, language and
+          * account on the right. On phones a signed-in user's sections move to
+          * the bottom bar (BottomNav), so the header stays one short row. */}
         <header className="epci-header sticky top-0 z-20 text-white">
-          <nav className="epci-shell grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-            <Link href="/" className="group flex min-w-0 items-center gap-3 justify-self-start font-black text-white outline-none" data-testid="nav-home">
+          <nav className="epci-shell grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-2.5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:py-3">
+            <Link href="/" className="group flex min-h-[44px] min-w-0 items-center gap-2.5 justify-self-start rounded-lg text-white outline-none focus-visible:ring-2 focus-visible:ring-limeball/70" data-testid="nav-home">
               <Image
-                src="/brand/epci-icon.png"
-                alt="Exclusive Padel Crew Israel"
-                width={44}
-                height={44}
-                className="h-11 w-11 rounded-xl border border-white/25 object-cover shadow-[0_10px_22px_rgba(0,0,0,0.28)] ring-1 ring-white/15 transition group-hover:border-limeball/45 group-focus-visible:ring-2 group-focus-visible:ring-limeball/70"
+                src="/brand/ui/epci-wordmark.svg"
+                alt="EPCI"
+                width={277}
+                height={140}
+                unoptimized
                 priority
+                className="h-7 w-auto transition group-hover:opacity-90 lg:h-8"
               />
-              <span className="min-w-0 leading-tight">
-                <span className="block truncate text-lg">EPCI</span>
-                <span className="hidden truncate text-xs font-semibold text-white/65 sm:block">{t("brand.tagline")}</span>
-              </span>
+              <span className="hidden truncate border-l border-white/10 pl-2.5 text-xs font-medium leading-tight text-white/60 xl:block">{t("brand.tagline")}</span>
             </Link>
-            <div className="order-3 col-span-2 flex flex-wrap items-center justify-center gap-1.5 text-sm lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1">
+            <div className={`epci-nav-scroll order-3 col-span-2 -mx-4 items-center gap-1.5 overflow-x-auto px-4 pb-0.5 lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:mx-0 lg:flex lg:overflow-visible lg:px-0 lg:pb-0 ${user ? "hidden" : "flex"}`}>
               {user ? (
                 <>
-                  <HeaderNavLink href="/ranking" testId="nav-ranking">
+                  <HeaderNavLink href="/" icon="home" testId="nav-home-tab">
+                    {t("nav.home")}
+                  </HeaderNavLink>
+                  <HeaderNavLink href="/ranking" icon="ranking" testId="nav-ranking">
                     {t("nav.ranking")}
                   </HeaderNavLink>
-                  <HeaderNavLink href="/tournaments" testId="nav-tournaments">
+                  <HeaderNavLink href="/tournaments" icon="tournaments" testId="nav-tournaments">
                     {t("nav.tournaments")}
                   </HeaderNavLink>
-                  {["ORGANIZER", "ADMIN"].includes(user.role) ? (
-                    <HeaderNavLink href="/organizer" testId="nav-organizer">
+                  {canManage ? (
+                    <HeaderNavLink href="/organizer" icon="games" testId="nav-organizer">
                       {t("nav.manage_games")}
                     </HeaderNavLink>
                   ) : null}
@@ -79,18 +85,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               )}
             </div>
             <div className="flex items-center gap-2 justify-self-end lg:col-start-3 lg:row-start-1">
+              {user?.role === "ADMIN" ? (
+                <div className="lg:hidden">
+                  <HeaderManageMenu compact />
+                </div>
+              ) : null}
               <LangToggle />
               {user ? (
                 <UserMenu user={user} />
               ) : (
-                <Link className="epci-btn-primary px-3 py-2 focus-visible:ring-offset-court-dark" href="/register" data-testid="nav-register">
+                <Link className="epci-cta epci-cta-lime min-h-[40px] rounded-full px-4 text-sm" href="/register" data-testid="nav-register">
                   {t("nav.signup")}
                 </Link>
               )}
             </div>
           </nav>
         </header>
-        <main className="epci-shell py-8">{children}</main>
+        <main className="epci-shell flex-1 py-5 sm:py-8">{children}</main>
+        {user ? <BottomNav canManage={canManage} /> : null}
         </LangProvider>
       </body>
     </html>

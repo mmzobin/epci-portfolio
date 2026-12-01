@@ -52,11 +52,11 @@ const tournamentParticipantKeys: Record<string, DictKey> = {
 };
 
 const badgeStyles: Record<string, string> = {
-  green: "border-court/20 bg-court-soft text-court",
-  blue: "border-sky-200 bg-sky-50 text-sky-800",
-  amber: "border-amber-200 bg-amber-50 text-amber-800",
-  red: "border-red-200 bg-red-50 text-red-700",
-  gray: "border-line bg-white text-ink/60"
+  green: "border-court/30 bg-court/15 text-court",
+  blue: "border-sky-400/30 bg-sky-400/15 text-sky-200",
+  amber: "border-amber-400/30 bg-amber-400/15 text-amber-200",
+  red: "border-red-400/30 bg-red-400/15 text-red-200",
+  gray: "border-white/12 bg-white/[0.06] text-white/65"
 };
 
 export function StatusBadge({ type, status, testId, lang }: StatusBadgeProps) {

@@ -188,7 +188,7 @@ function TeamButton({ names, value, won }: { names: string; value: "1" | "2"; wo
       name="winner"
       value={value}
       className={`flex min-w-0 flex-1 items-center justify-center gap-1 truncate rounded-lg border px-2 py-2 text-center transition ${
-        won ? "border-court bg-court-soft font-black text-court" : "border-line bg-white text-ink/70 hover:border-court/40"
+        won ? "border-court bg-court-soft font-black text-court" : "border-line bg-[#0e1311] text-ink/70 hover:border-court/40"
       }`}
     >
       {won ? <span aria-hidden="true">✓</span> : null}

@@ -75,18 +75,31 @@ export default async function GamePage({ params, searchParams }: { params: { id:
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-      <section className="epci-card">
+      <section className="epci-tile text-white">
         <StatusBadge type="game" status={effectiveStatus} testId={statusTestId(effectiveStatus)} lang={lang} />
         <h1 className="epci-page-title mt-2">{game.title}</h1>
-        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-          <Info label={t("game.date")} value={new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { dateStyle: "full", timeStyle: "short" }).format(game.startsAt)} />
+        {/* Scoreboard row (design shared with the production app): the three
+          * numbers a player decides by, as LED digits; the rest as a list. */}
+        <div className="mt-4 grid grid-cols-3 gap-2.5">
+          <div className="epci-tile-inset flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-white/60">{t("game.price")}</span>
+            <span className="epci-led text-[18px] leading-none sm:text-[22px]">₪{formatMoney(game.pricePerPlayer)}</span>
+          </div>
+          <div className="epci-tile-inset flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-white/60">{t("game.slots")}</span>
+            <span className="epci-led text-[18px] leading-none sm:text-[22px]">{`${totalJoined}/${game.maxPlayers}`}</span>
+          </div>
+          <div className="epci-tile-inset flex flex-col gap-1.5">
+            <span className="text-xs font-semibold text-white/60">{t("game.levels")}</span>
+            <span className="epci-led text-[18px] leading-none sm:text-[22px]">{formatLevelRange(game.minLevel, game.maxLevel)}</span>
+          </div>
+        </div>
+        <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+          <Info wide label={t("game.date")} value={new Intl.DateTimeFormat(lang === "ru" ? "ru-RU" : "en-US", { dateStyle: "full", timeStyle: "short" }).format(game.startsAt)} />
           <Info label={t("game.city")} value={cityLabel(game.city, lang) || game.city} />
           <Info label={t("game.club")} value={game.club} />
-          <Info label={t("game.address")} value={game.address} />
+          <Info wide label={t("game.address")} value={game.address} />
           <Info label={t("game.court")} value={game.courtNumber} />
-          <Info label={t("game.slots")} value={`${totalJoined}/${game.maxPlayers}`} />
-          <Info label={t("game.price")} value={`₪${formatMoney(game.pricePerPlayer)}`} />
-          <Info label={t("game.levels")} value={formatLevelRange(game.minLevel, game.maxLevel)} />
           <Info label={t("game.organizer")} value={game.organizer.name} />
         </dl>
         <LocationMaps city={cityLabel(game.city, lang) || game.city} address={game.address} className="mt-4" />
@@ -185,7 +198,7 @@ function LevelMismatchWarning({ message, title }: { message: string; title: stri
   return (
     <div className="epci-alert-warning mt-3" data-testid="level-mismatch-warning">
       <p className="font-semibold">{title}</p>
-      <p className="mt-1 leading-6 text-amber-800">{message}</p>
+      <p className="mt-1 leading-6 text-amber-200">{message}</p>
     </div>
   );
 }
@@ -209,8 +222,8 @@ function MatchBadges({ badges, lang }: { badges: MatchBadge[]; lang: Lang }) {
             badge.tone === "success"
               ? "border-court/20 bg-court-soft text-court"
               : badge.tone === "warning"
-                ? "border-amber-200 bg-amber-50 text-amber-800"
-                : "border-line bg-white text-ink/60"
+                ? "border-amber-400/30 bg-amber-400/10 text-amber-200"
+                : "border-line bg-[#0e1311] text-ink/60"
           }`}
           data-testid={`match-badge-${badge.label}`}
         >
@@ -243,18 +256,18 @@ function GameAction({ action, disabled = false, gameId, lang }: { action: MatchA
   );
 }
 
-function Info({ label, value }: { label: string; value: string }) {
+function Info({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) {
   return (
-    <div>
-      <dt className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">{label}</dt>
-      <dd className="mt-1 font-black text-ink">{value}</dd>
+    <div className={`epci-tile-inset min-w-0 !py-2.5 ${wide ? "col-span-2" : ""}`}>
+      <dt className="text-xs font-semibold text-white/60">{label}</dt>
+      <dd className="mt-0.5 truncate font-bold text-white">{value}</dd>
     </div>
   );
 }
 
 function Roster({ title, people, testId, emptyMessage, noCity, lang }: { title: string; people: { id: string; status: string; user: { name: string; lastName: string; photoUrl: string | null; level: number; city: string | null } }[]; testId: string; emptyMessage: string; noCity: string; lang: Lang }) {
   return (
-    <div className="epci-card">
+    <div className="epci-tile text-white">
       <h2 className="font-black">{title}</h2>
       <div className="mt-3 space-y-2" data-testid={testId}>
         {people.length ? people.map((p) => (

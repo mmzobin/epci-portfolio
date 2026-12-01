@@ -43,7 +43,7 @@ export function GuestHome({
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <section className="overflow-hidden rounded-3xl bg-[#0a100d] p-6 text-center text-white">
-        <Image src="/brand/epci-icon.png" alt="EPCI" width={64} height={64} priority className="mx-auto h-16 w-16 rounded-2xl ring-1 ring-white/15" />
+        <Image src="/brand/ui/epci-icon.svg" alt="EPCI" width={64} height={64} priority className="mx-auto h-16 w-16 rounded-2xl ring-1 ring-white/15" />
         <h1 className="mt-4 text-2xl font-black leading-tight sm:text-3xl">Exclusive Padel<br />Crew Israel</h1>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-white/65">
           {ru

@@ -85,7 +85,7 @@ export function JoinedRoster({
                           <form action={removeGuestAction}>
                             <input type="hidden" name="gameId" value={gameId} />
                             <input type="hidden" name="guestId" value={g.id} />
-                            <button type="submit" className="p-1 text-xs text-ink/40 transition hover:text-red-600" aria-label={ru ? "Убрать гостя" : "Remove guest"}>✕</button>
+                            <button type="submit" className="p-1 text-xs text-ink/40 transition hover:text-rose-300" aria-label={ru ? "Убрать гостя" : "Remove guest"}>✕</button>
                           </form>
                         ) : null}
                       </div>

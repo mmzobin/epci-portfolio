@@ -23,7 +23,7 @@ export function LevelAssessmentForm({ lang = "ru" }: { lang?: Lang }) {
               {question.options.map((option, optionIndex) => {
                 const label = qt?.options[optionIndex] ?? option.label;
                 return (
-                  <label key={`${question.id}-${optionIndex}`} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium transition hover:border-court/40 hover:bg-court-soft">
+                  <label key={`${question.id}-${optionIndex}`} className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-[#0e1311] px-3 py-2 text-sm font-medium transition hover:border-court/40 hover:bg-court-soft">
                     <input
                       className="h-4 w-4"
                       type={question.type === "multiple" ? "checkbox" : "radio"}

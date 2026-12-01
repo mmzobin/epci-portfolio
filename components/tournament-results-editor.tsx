@@ -136,7 +136,7 @@ export function TournamentResultsEditor({ tournamentId, isCompleted, participant
                   data-testid={`matches-${participant.firstName}`}
                 />
                 <input
-                  className={`epci-field mt-0 w-24 ${valid ? "" : "border-red-300 focus:border-red-400 focus:ring-red-100"}`}
+                  className={`epci-field mt-0 w-24 ${valid ? "" : "border-rose-400/30 focus:border-red-400 focus:ring-rose-400/20"}`}
                   form={RESULTS_FORM_ID}
                   name={`wins-${participant.participationId}`}
                   type="number"
@@ -149,7 +149,7 @@ export function TournamentResultsEditor({ tournamentId, isCompleted, participant
                 />
                 <span className="font-black" data-testid={`points-${participant.firstName}`}>{rowPoints(row)}</span>
                 <div className="flex flex-wrap gap-2">
-                  {!valid ? <p className="text-xs font-bold text-red-700">Wins can’t exceed matches</p> : null}
+                  {!valid ? <p className="text-xs font-bold text-rose-300">Wins can’t exceed matches</p> : null}
                   {!isCompleted ? (
                     <form action={removeAction}>
                       <input type="hidden" name="tournamentId" value={tournamentId} />
@@ -180,7 +180,7 @@ export function TournamentResultsEditor({ tournamentId, isCompleted, participant
             testId="save-results"
           />
           {invalidCount > 0 ? (
-            <span className="text-sm font-bold text-red-700">Fix {invalidCount} {invalidCount === 1 ? "row" : "rows"} before saving</span>
+            <span className="text-sm font-bold text-rose-300">Fix {invalidCount} {invalidCount === 1 ? "row" : "rows"} before saving</span>
           ) : dirtyCount > 0 ? (
             <span className="text-sm text-ink/55" data-testid="unsaved-results-note">{dirtyCount} unsaved {dirtyCount === 1 ? "change" : "changes"}</span>
           ) : (

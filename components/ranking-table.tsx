@@ -48,7 +48,7 @@ export function RankingTable({ ranking }: { ranking: RankingRow[] }) {
         {sortedRanking.map((player) => (
           <div
             key={player.userId}
-            className="rounded-2xl border border-line/90 bg-porcelain p-4 shadow-premium-sm"
+            className="rounded-2xl border border-white/10 bg-[#131916] p-4 shadow-premium-sm"
             data-testid={`ranking-player-${player.name}`}
           >
             <div className="flex items-center gap-3">
@@ -75,7 +75,7 @@ export function RankingTable({ ranking }: { ranking: RankingRow[] }) {
 
       {/* Desktop: sortable table */}
       <div className="epci-table hidden md:block">
-        <div className="epci-table-head grid gap-3 md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)]">
+        <div className="epci-table-head grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)]">
           <SortButton label="#" sortKey="officialPlace" sort={sort} onToggle={toggleSort} />
           <span>Player</span>
           <SortButton label="Points" sortKey="totalPoints" sort={sort} onToggle={toggleSort} />
@@ -88,7 +88,7 @@ export function RankingTable({ ranking }: { ranking: RankingRow[] }) {
         {sortedRanking.map((player) => (
           <div
             key={player.userId}
-            className="epci-table-row grid gap-3 md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)] md:items-center"
+            className="epci-table-row grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,0.7fr)] md:items-center"
             data-testid={`ranking-row-${player.name}`}
           >
             <RankMedal place={player.officialPlace} size="sm" />
@@ -115,7 +115,7 @@ function MobileStat({ label, value, accent }: { label: string; value: string | n
   return (
     <div className="rounded-xl bg-court-soft/60 px-1.5 py-2 text-center">
       <div className={accent ? "text-lg font-black text-court" : "text-lg font-black text-ink"}>{value}</div>
-      <div className="mt-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-ink/55">{label}</div>
+      <div className="mt-0.5 text-xs font-bold uppercase tracking-wide text-ink/60">{label}</div>
     </div>
   );
 }

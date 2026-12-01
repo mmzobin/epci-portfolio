@@ -18,7 +18,7 @@ export function PlayerAvatar({
   size?: PlayerAvatarSize;
 }) {
   const initials = `${name[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase();
-  const className = `${sizes[size]} shrink-0 rounded-full border border-white object-cover shadow-[0_8px_18px_rgba(7,21,13,0.12)] ring-1 ring-line`;
+  const className = `${sizes[size]} shrink-0 rounded-full border border-white object-cover shadow-[0_8px_18px_rgba(7,21,13,0.12)] ring-1 ring-white/10`;
 
   if (photoUrl) {
     return (

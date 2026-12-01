@@ -299,7 +299,7 @@ function PendingResult(props: Props & { t: typeof TXT["ru"] }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800">
+      <div className="flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-sm font-bold text-amber-200">
         <span aria-hidden="true">⏳</span>
         <span>{t.pending} · {toConfirm.filter((p) => confirmedIds.has(p.id)).length}/{toConfirm.length}</span>
       </div>
@@ -318,7 +318,7 @@ function PendingResult(props: Props & { t: typeof TXT["ru"] }) {
 
       <div className="flex flex-wrap gap-1.5">
         {toConfirm.map((p) => (
-          <span key={p.id} className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-bold ${confirmedIds.has(p.id) ? "border-court/25 bg-court-soft text-court" : "border-line bg-white text-ink/55"}`}>
+          <span key={p.id} className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-bold ${confirmedIds.has(p.id) ? "border-court/25 bg-court-soft text-court" : "border-line bg-[#0e1311] text-ink/55"}`}>
             <span aria-hidden="true">{confirmedIds.has(p.id) ? "✓" : "·"}</span>{p.name}
           </span>
         ))}

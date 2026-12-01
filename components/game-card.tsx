@@ -56,52 +56,79 @@ export function GameCard({ game, currentUserId, currentUserRole, userLevel }: Ga
   const lang = getLang();
   const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
 
+  const dateText = `${new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(game.startsAt)} · ${new Intl.DateTimeFormat("en-US", { timeStyle: "short" }).format(game.startsAt)}`;
+
+  // Bento tile (design shared with the production app): status and level as
+  // chips, title, date and place with icons, then the two numbers that decide
+  // "do I go" — price and seats — as scoreboard digits in inset boxes.
   return (
-    <article className="epci-card-compact group" data-testid={`game-card-${game.title}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs font-black uppercase tracking-[0.14em] text-court">
-            {new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(game.startsAt)} ·{" "}
-            {new Intl.DateTimeFormat("en-US", { timeStyle: "short" }).format(game.startsAt)}
-          </p>
-          <h2 className="mt-2 text-xl font-black text-ink transition group-hover:text-court">
-            <Link href={`/games/${game.id}`} className="hover:underline" data-testid={`game-title-${game.title}`}>{game.title}</Link>
-          </h2>
-          <LocationMaps city={cityLabel(game.city, lang) || game.city} address={game.address} className="mt-1" />
-        </div>
-        <div className="flex shrink-0 flex-col items-end gap-1.5">
+    <article className="epci-tile group flex flex-col text-white" data-testid={`game-card-${game.title}`}>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
           <StatusBadge type="game" status={effectiveStatus} testId={statusTestId(effectiveStatus)} lang={lang} />
-          {game.courtBooked ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-court/20 bg-court-soft px-2 py-0.5 text-[0.65rem] font-black text-court">✅ {t("court.chip")}</span>
-          ) : null}
+          <span className="epci-chip bg-[#1d2622] text-white/85" title={t("game.level")}>
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 18v-4M12 18V9M18 18V5" /></svg>
+            {formatLevelRange(game.minLevel, game.maxLevel)}
+          </span>
         </div>
+        {game.courtBooked ? (
+          <span className="epci-chip bg-[#3ec98a]/15 text-[#6ee0aa]">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+            {t("court.chip")}
+          </span>
+        ) : null}
       </div>
-      <div className="mt-5 grid grid-cols-3 gap-2 text-sm">
-        <div className="epci-mini-surface px-3 py-2">
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">{t("game.level")}</p>
-          <p className="mt-1 font-black text-ink">{formatLevelRange(game.minLevel, game.maxLevel)}</p>
+
+      <h2 className="mt-2.5 text-lg font-extrabold leading-tight sm:text-xl">
+        <Link href={`/games/${game.id}`} className="transition hover:text-limeball" data-testid={`game-title-${game.title}`}>
+          {game.title}
+        </Link>
+      </h2>
+      <p className="mt-2 flex items-center gap-2 text-sm text-white/75">
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-white/60" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+        {dateText}
+      </p>
+      <LocationMaps city={cityLabel(game.city, lang) || game.city} address={game.address} className="mt-1" />
+
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
+        <div className="epci-tile-inset flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-white/60">{t("game.price")}</span>
+          <span className="epci-led text-[22px] leading-none">₪{formatMoney(game.pricePerPlayer)}</span>
         </div>
-        <div className="epci-mini-surface px-3 py-2">
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">{t("game.players")}</p>
-          <p className="mt-1 font-black text-ink" data-testid="joined-count">
+        <div className="epci-tile-inset flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-white/60">{t("game.players")}</span>
+          <span className="epci-led text-[22px] leading-none" data-testid="joined-count">
             {joined}/{game.maxPlayers}
-          </p>
-        </div>
-        <div className="epci-mini-surface px-3 py-2">
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink/45">{t("game.price")}</p>
-          <p className="mt-1 font-black text-ink">₪{formatMoney(game.pricePerPlayer)}</p>
+          </span>
+          <SeatStrip joined={joined} total={game.maxPlayers} />
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <MatchBadges badges={actionState.badges} lang={lang} />
-        <div className="flex min-w-full flex-1 gap-2">
-          {actionState.actions.map((action) => (
-            <GameAction key={`${action.kind}-${action.label}`} action={action} gameId={game.id} testId={`join-${game.title}`} disabled={action.kind === "join" && !levelMatches} lang={lang} />
-          ))}
+
+      {actionState.badges.length ? (
+        <div className="mt-3">
+          <MatchBadges badges={actionState.badges} lang={lang} />
         </div>
+      ) : null}
+
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        {actionState.actions.map((action) => (
+          <GameAction key={`${action.kind}-${action.label}`} action={action} gameId={game.id} testId={`join-${game.title}`} disabled={action.kind === "join" && !levelMatches} lang={lang} />
+        ))}
       </div>
       {actionState.actions.some((action) => action.kind === "join") && levelError ? <LevelMismatchWarning message={levelError} title={t("game.mismatch_title")} /> : null}
     </article>
+  );
+}
+
+/** Seats as segments: 3/4 is visibly one dark seat. */
+function SeatStrip({ joined, total }: { joined: number; total: number }) {
+  const cells = Math.min(Math.max(total, 1), 12);
+  return (
+    <div className="mt-0.5 flex gap-1" aria-hidden="true">
+      {Array.from({ length: cells }, (_, i) => (
+        <span key={i} className={`h-1.5 flex-1 rounded-full ${i < joined ? "bg-limeball" : "bg-white/10"}`} />
+      ))}
+    </div>
   );
 }
 
@@ -109,7 +136,7 @@ function LevelMismatchWarning({ message, title }: { message: string; title: stri
   return (
     <div className="epci-alert-warning mt-3 px-3 py-2" data-testid="level-mismatch-warning">
       <p className="font-semibold">{title}</p>
-      <p className="mt-1 text-xs leading-5 text-amber-800">{message}</p>
+      <p className="mt-1 text-xs leading-5 text-amber-200">{message}</p>
     </div>
   );
 }
@@ -129,12 +156,8 @@ function MatchBadges({ badges, lang }: { badges: MatchBadge[]; lang: Lang }) {
       {badges.map((badge) => (
         <span
           key={badge.label}
-          className={`inline-flex w-fit items-center rounded-full border px-2.5 py-1 text-xs font-black leading-4 shadow-sm ${
-            badge.tone === "success"
-              ? "border-court/20 bg-court-soft text-court"
-              : badge.tone === "warning"
-                ? "border-amber-200 bg-amber-50 text-amber-800"
-                : "border-line bg-white text-ink/60"
+          className={`epci-chip ${
+            badge.tone === "success" ? "bg-court/15 text-court" : badge.tone === "warning" ? "bg-amber-400/15 text-amber-200" : "bg-white/[0.06] text-white/65"
           }`}
           data-testid={`match-badge-${badge.label}`}
         >
@@ -148,16 +171,16 @@ function MatchBadges({ badges, lang }: { badges: MatchBadge[]; lang: Lang }) {
 function GameAction({ action, disabled = false, gameId, testId, lang }: { action: MatchAction; disabled?: boolean; gameId: string; testId: string; lang: Lang }) {
   if (action.kind === "link") {
     return (
-      <Link className="epci-btn-secondary flex-1 px-3 py-2" href={action.href ?? "#"} data-testid={action.label === "View Details" ? `details-${gameId}` : testId}>
+      <Link className="epci-cta epci-cta-dark min-h-[44px] flex-1 whitespace-nowrap rounded-full px-4 text-sm" href={action.href ?? "#"} data-testid={action.label === "View Details" ? `details-${gameId}` : testId}>
         {translateLabel(lang, action.label)}
       </Link>
     );
   }
   return (
-    <form action={joinGameAction} className="flex-1">
+    <form action={joinGameAction} className="flex-1 whitespace-nowrap">
       <input type="hidden" name="gameId" value={gameId} />
       <SubmitButton
-        className="epci-btn-primary w-full px-3 py-2 disabled:cursor-not-allowed"
+        className="epci-cta epci-cta-lime min-h-[44px] w-full rounded-full px-4 text-sm disabled:cursor-not-allowed disabled:opacity-50"
         disabled={disabled}
         label={translateLabel(lang, action.label)}
         testId={testId}

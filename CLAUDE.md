@@ -24,6 +24,16 @@ docs/         qa-strategy.md, test-coverage.md, match-action-state-matrix.md
 .github/workflows/  e2e, nightly-e2e, cross-browser-e2e, post-deploy-smoke, publish-report
 ```
 
+## Design system
+
+- Dark "bento" UI shared with the production app: colour tokens in `lib/brand.ts` (imported by
+  `tailwind.config.ts`), component classes in `app/globals.css` (`epci-tile`, `epci-tile-inset`, `epci-led`,
+  `epci-chip`, `epci-cta`…), font Outfit (`public/brand/fonts`).
+- Navigation: section chips with icons in the header on desktop; on phones a signed-in user gets the
+  bottom bar (`components/bottom-nav.tsx`, testids `tab-*`) and the header chips are hidden.
+  `tests/components/header.ts` picks whichever link is visible (`visibleOf`).
+- Restyle by changing classes, never `data-testid`s or accessible names — the suite is built on them.
+
 ## Test suite — key facts
 
 - ~50 tests in `tests/*.spec.ts`; Page Objects in `tests/pages`, components in `tests/components`,

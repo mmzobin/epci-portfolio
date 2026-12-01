@@ -38,7 +38,7 @@ all inside Telegram, with a bilingual (RU/EN) interface.
 | Framework | Next.js 14 (App Router, Server Actions) |
 | Language | TypeScript |
 | Database | PostgreSQL (Supabase) via Prisma ORM |
-| Styling | Tailwind CSS |
+| Styling | Tailwind CSS · dark "bento" design system (tokens in `lib/brand.ts`, components in `app/globals.css`) |
 | Platform | Telegram Mini App + responsive web |
 | Hosting | Vercel |
 | Testing | Playwright (end‑to‑end) |

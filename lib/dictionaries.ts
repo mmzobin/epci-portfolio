@@ -10,6 +10,7 @@ export const LANG_COOKIE = "epci_lang";
 export const dictionaries = {
   ru: {
     "brand.tagline": "Падел • Израиль",
+    "nav.home": "Главная",
     "nav.ranking": "Рейтинг",
     "nav.tournaments": "Турниры",
     "nav.games": "Игры",
@@ -191,6 +192,7 @@ export const dictionaries = {
     "nav.logout": "Выйти",
     "nav.manage": "Управление",
     "nav.manage_games": "Управление играми",
+    "nav.my_games": "Мои игры",
     "nav.admin_players": "Игроки",
     "nav.admin_clubs": "Клубы",
     "nav.admin_tournaments": "Турниры",
@@ -322,6 +324,7 @@ export const dictionaries = {
   },
   en: {
     "brand.tagline": "Padel • Israel",
+    "nav.home": "Home",
     "nav.ranking": "Ranking",
     "nav.tournaments": "Tournaments",
     "nav.games": "Games",
@@ -503,6 +506,7 @@ export const dictionaries = {
     "nav.logout": "Logout",
     "nav.manage": "Manage",
     "nav.manage_games": "Manage Games",
+    "nav.my_games": "My games",
     "nav.admin_players": "Players",
     "nav.admin_clubs": "Clubs",
     "nav.admin_tournaments": "Tournaments",

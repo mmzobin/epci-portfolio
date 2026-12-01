@@ -2,23 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The winners poster uses the real EPCI wordmark as a canvas watermark.
+   Declaring the local brand font here keeps its geometry identical on every
+   phone instead of letting canvas silently substitute the system font. */
+@font-face {
+  font-family: "EPCI Outfit";
+  src: url("/brand/fonts/Outfit-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  --epci-ink: #10231c;
-  --epci-muted: rgba(16, 35, 28, 0.62);
-  --epci-court: #0f6f5f;
+  color-scheme: dark;
+  --epci-ink: #e8efe9;
+  --epci-muted: rgba(232, 239, 233, 0.6);
+  /* Kept in step with lib/brand.ts, which tailwind.config.ts imports. CSS
+     cannot import TypeScript, so these five are the one duplication the palette
+     still has — change them together. */
+  --epci-court: #3ec98a;
   --epci-court-dark: #07150d;
-  --epci-lime: #9cff1a;
-  --epci-bg: #f5f7f1;
-  --epci-surface: #fbfcf8;
-  --epci-line: #dfe6d8;
+  --epci-lime: #cdf24a;
+  --epci-bg: #0a100d;
+  --epci-surface: #10241b;
+  --epci-line: #264032;
 }
 
 body {
   margin: 0;
+  font-family: "EPCI Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(156, 255, 26, 0.12), transparent 28rem),
-    linear-gradient(180deg, #fbfcf8 0%, var(--epci-bg) 22rem);
+    radial-gradient(circle at 12% -4%, rgba(156, 255, 26, 0.1), transparent 30rem),
+    radial-gradient(circle at 92% 4%, rgba(53, 201, 159, 0.08), transparent 26rem),
+    linear-gradient(180deg, #0b1310 0%, var(--epci-bg) 26rem);
   color: var(--epci-ink);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;
@@ -65,23 +81,33 @@ a[href].epci-btn:active {
     @apply mx-auto w-full max-w-6xl px-4;
   }
 
+  /* Near-black glass, a hairline under it — the bento tiles carry the
+     colour, the header steps back. */
   .epci-header {
-    @apply border-b border-white/15 bg-court-dark text-white shadow-[0_14px_40px_rgba(7,21,13,0.24)] backdrop-blur;
-    background:
-      linear-gradient(180deg, rgba(12, 38, 27, 0.98) 0%, rgba(7, 21, 13, 0.98) 100%),
-      var(--epci-court-dark);
+    @apply border-b border-white/[0.06] text-white backdrop-blur-xl;
+    background: rgba(9, 13, 11, 0.86);
   }
 
   .epci-header-nav-link {
-    @apply inline-flex min-h-9 items-center justify-center rounded-full border border-transparent px-3 py-2 text-sm font-black leading-5 text-white/90 outline-none transition hover:border-white/15 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-limeball/70 focus-visible:ring-offset-2 focus-visible:ring-offset-court-dark active:scale-[0.98];
+    @apply inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#141a17] px-3.5 text-sm font-bold leading-5 text-white/80 outline-none transition hover:bg-[#1c2420] hover:text-white focus-visible:ring-2 focus-visible:ring-limeball/70 active:scale-[0.98];
   }
 
   .epci-header-nav-link-active {
-    @apply border-limeball/30 bg-limeball/15 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08),0_8px_18px_rgba(0,0,0,0.14)];
+    @apply bg-limeball text-court-dark hover:bg-limeball hover:text-court-dark;
+  }
+
+  /* The phone's chip row scrolls sideways; the scrollbar would be a grey
+     line under the chips on desktop browsers emulating touch. */
+  .epci-nav-scroll {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .epci-nav-scroll::-webkit-scrollbar {
+    display: none;
   }
 
   .epci-nav-dropdown-panel {
-    @apply min-w-36 rounded-lg border border-white/10 bg-[#0b1110]/95 p-1.5 text-sm text-white shadow-[0_16px_36px_rgba(0,0,0,0.26)] ring-1 ring-white/5 backdrop-blur;
+    @apply min-w-44 rounded-2xl border border-white/10 bg-[#131916]/95 p-1.5 text-sm text-white shadow-[0_16px_36px_rgba(0,0,0,0.26)] ring-1 ring-white/5 backdrop-blur;
     animation: epci-nav-dropdown-in 120ms ease-out;
     transform-origin: top;
   }
@@ -91,107 +117,144 @@ a[href].epci-btn:active {
   }
 
   .epci-nav-dropdown-item {
-    @apply block rounded-md px-3.5 py-2 font-black leading-5 outline-none transition hover:bg-white/10 hover:text-limeball focus-visible:bg-white/10 focus-visible:text-limeball focus-visible:ring-2 focus-visible:ring-limeball/45;
+    @apply block rounded-xl px-3.5 py-2.5 font-bold leading-5 outline-none transition hover:bg-white/10 hover:text-limeball focus-visible:bg-white/10 focus-visible:text-limeball focus-visible:ring-2 focus-visible:ring-limeball/45;
   }
 
+  /* Cards = bento tiles (redesign). One surface colour, generous radius, no
+     border or drop shadow — separation comes from the gap between tiles.
+     Every page that uses epci-card picks this up at once. */
   .epci-card {
-    @apply rounded-xl border border-line/90 bg-porcelain p-5 shadow-premium-sm;
+    @apply rounded-3xl bg-[#131916] p-4 sm:p-5;
   }
 
   .epci-card-compact {
-    @apply rounded-xl border border-line/90 bg-porcelain p-4 shadow-premium-sm;
+    @apply rounded-2xl bg-[#131916] p-4;
   }
 
   .epci-panel {
-    @apply overflow-hidden rounded-xl border border-line/90 bg-porcelain shadow-premium-sm;
+    @apply overflow-hidden rounded-3xl bg-[#131916];
   }
 
   .epci-page-title {
-    @apply text-2xl font-black tracking-normal text-ink md:text-3xl;
+    @apply text-[26px] font-extrabold leading-tight tracking-tight text-ink md:text-3xl;
   }
 
   .epci-section-title {
-    @apply text-xl font-black tracking-normal text-ink;
+    @apply text-xl font-extrabold tracking-tight text-ink;
   }
 
   .epci-kicker {
-    @apply text-xs font-black uppercase tracking-[0.16em] text-court;
+    @apply text-xs font-bold uppercase tracking-[0.16em] text-limeball;
   }
 
   .epci-muted {
-    @apply text-sm leading-6 text-ink/60;
+    @apply text-sm leading-6 text-ink/70;
   }
 
   .epci-btn {
-    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-black leading-5 outline-none focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-limeball px-4 py-2 text-sm font-black leading-5 text-court-dark shadow-[0_10px_24px_rgba(156,255,26,0.22)] outline-none transition hover:bg-[#8bea14] focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 bg-limeball text-court-dark hover:brightness-105 outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-btn-dark {
-    @apply inline-flex items-center justify-center rounded-full bg-court-dark px-4 py-2 text-sm font-black leading-5 text-white shadow-[0_10px_24px_rgba(7,21,13,0.16)] outline-none transition hover:bg-ink focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 bg-[#0e1311] text-white hover:bg-[#151c18] outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-full border border-line bg-white px-4 py-2 text-sm font-black leading-5 text-ink outline-none transition hover:border-court/40 hover:bg-court-soft focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 bg-[#1b231f] text-white hover:bg-[#222c27] outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-btn-danger {
-    @apply inline-flex items-center justify-center rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-black leading-5 text-red-700 outline-none transition hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 bg-red-500/15 text-red-300 hover:bg-red-500/20 outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-black leading-5 text-ink/75 outline-none transition hover:bg-court-soft hover:text-ink focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-55;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold leading-5 text-ink/80 hover:bg-white/[0.06] hover:text-ink outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/60 focus-visible:ring-offset-2 focus-visible:ring-offset-mist disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
   }
 
   .epci-field {
-    @apply mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink shadow-inner shadow-black/[0.015] outline-none transition focus:border-court focus:ring-2 focus:ring-court/15 disabled:bg-ink/[0.04] disabled:text-ink/45;
+    @apply mt-1.5 min-h-[44px] w-full rounded-xl border border-white/10 bg-[#0e1311] px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-white/40 hover:border-white/20 focus:border-limeball/70 focus:ring-2 focus:ring-limeball/20 disabled:bg-white/[0.02] disabled:text-white/50;
+  }
+
+  /* iOS Safari gives native date/time inputs an intrinsic min-width and
+   * centred text: in a two-column grid the time field ran past the card's
+   * right edge. Strip the native box so `w-full` wins, and left-align the
+   * value like every other field. */
+  input[type="date"].epci-field,
+  input[type="time"].epci-field {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+  }
+  input[type="date"].epci-field::-webkit-date-and-time-value,
+  input[type="time"].epci-field::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 1.5em;
   }
 
   .epci-label {
-    @apply block text-sm font-bold text-ink;
+    @apply block text-sm font-semibold text-ink/85;
   }
 
   .epci-alert-success {
-    @apply rounded-lg border border-green-200 bg-green-50 p-3 text-sm font-medium text-green-800;
+    @apply rounded-2xl bg-[#3ec98a]/15 p-3.5 text-sm font-medium text-[#8de3b4];
   }
 
   .epci-alert-error {
-    @apply rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800;
+    @apply rounded-2xl bg-red-500/15 p-3.5 text-sm font-medium text-red-200;
   }
 
   .epci-alert-warning {
-    @apply rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-900;
+    @apply rounded-2xl bg-amber-400/15 p-3.5 text-sm font-medium text-amber-100;
   }
 
   .epci-table {
-    @apply overflow-hidden rounded-xl border border-line/90 bg-porcelain shadow-premium-sm;
+    @apply overflow-hidden rounded-3xl bg-[#131916];
   }
 
   .epci-table-head {
-    @apply items-center border-b border-line bg-court-dark px-4 py-3 text-xs font-black uppercase tracking-[0.12em] text-white/70;
+    @apply items-center border-b border-white/[0.06] bg-[#0e1311] px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white/60;
   }
 
   .epci-th-sort {
-    @apply inline-flex items-center gap-1 text-left text-xs font-black uppercase tracking-[0.12em] text-inherit transition hover:text-white;
+    @apply inline-flex min-h-[32px] items-center gap-1 text-left text-xs font-bold uppercase tracking-[0.08em] text-inherit transition hover:text-white;
   }
 
   .epci-table-row {
-    @apply border-b border-line/70 px-4 py-3 text-sm transition hover:bg-court-soft/60;
+    @apply border-b border-white/[0.06] px-4 py-3 text-sm transition last:border-0 hover:bg-white/[0.03];
   }
 
   .epci-mini-surface {
-    @apply rounded-lg border border-line/80 bg-white/70;
+    @apply rounded-2xl bg-[#0e1311];
   }
 
   .epci-empty-state {
-    @apply flex min-h-24 flex-col items-center justify-center rounded-lg border border-dashed border-line bg-white/60 px-4 py-6 text-center text-sm font-bold text-ink/55;
+    @apply flex min-h-24 flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-4 py-6 text-center text-sm font-semibold text-white/65;
   }
 
   .epci-empty-state-mark {
-    @apply mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full border border-court/15 bg-court-soft text-sm font-black text-court;
+    @apply mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-limeball/15 text-sm font-black text-limeball;
+  }
+}
+
+.assess-step-in {
+  animation: assess-step-in 240ms ease-out;
+}
+
+@keyframes assess-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -255,5 +318,66 @@ a[href].epci-btn:active {
 
   .epci-hero-stat {
     @apply flex flex-col gap-0.5 rounded-2xl border border-white/10 bg-white/[0.06] px-3 py-3 text-center backdrop-blur;
+  }
+
+  /* ── Home redesign: Bento + scoreboard digits (Michael's pick: variant A
+     with the LED numbers and seat strips of variant E). Scoped to the home
+     page for now; the same tokens become the base of the global pass. ── */
+  .epci-home {
+    font-family: "EPCI Outfit", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .epci-tile {
+    @apply relative overflow-hidden rounded-3xl bg-[#131916] p-4 sm:p-5;
+  }
+
+  .epci-tile-inset {
+    @apply rounded-2xl bg-[#0e1311] p-3;
+  }
+
+  /* Scoreboard digits. Monospace so 103 and 111 are the same width and the
+     tiles never jitter as numbers change; the glow is what makes it read as a
+     board rather than as code. */
+  .epci-led {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--epci-lime);
+    text-shadow: 0 0 14px rgba(205, 242, 74, 0.35);
+  }
+
+  .epci-led-dark {
+    color: var(--epci-court-dark);
+    text-shadow: none;
+  }
+
+  .epci-chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold;
+  }
+
+  .epci-cta {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-extrabold outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/70 active:scale-[0.98];
+  }
+
+  .epci-cta-lime {
+    @apply bg-limeball text-court-dark hover:brightness-105;
+  }
+
+  .epci-cta-dark {
+    @apply bg-[#1b231f] text-ink hover:bg-[#222c27];
+  }
+}
+
+/* Phone bottom bar (components/bottom-nav.tsx): its height, iPhone home
+   indicator included, for the page padding and everything that sticks to the
+   bottom. Zero on desktop, where the bar is hidden. */
+.has-bottom-nav {
+  --epci-bottom-nav-h: calc(60px + env(safe-area-inset-bottom));
+  padding-bottom: var(--epci-bottom-nav-h);
+}
+@media (min-width: 1024px) {
+  .has-bottom-nav {
+    --epci-bottom-nav-h: 0px;
   }
 }

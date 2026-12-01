@@ -10,7 +10,7 @@ export function LangToggle() {
 
   return (
     <div
-      className="inline-flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 text-xs font-black"
+      className="inline-flex min-h-[40px] items-center rounded-full bg-[#141a17] p-1 text-xs font-bold"
       role="group"
       aria-label="Language"
     >
@@ -23,10 +23,10 @@ export function LangToggle() {
             onClick={() => setLang(code)}
             aria-pressed={active}
             className={[
-              "min-w-9 rounded-full px-2.5 py-1 uppercase tracking-wide outline-none transition",
+              "min-h-[32px] min-w-9 rounded-full px-2.5 uppercase tracking-wide outline-none transition focus-visible:ring-2 focus-visible:ring-limeball/70",
               active
-                ? "bg-limeball text-court-dark shadow-[0_4px_12px_rgba(156,255,26,0.35)]"
-                : "text-white/70 hover:text-white"
+                ? "bg-limeball text-court-dark"
+                : "text-white/65 hover:text-white"
             ].join(" ")}
           >
             {code}

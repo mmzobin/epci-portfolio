@@ -8,7 +8,7 @@ export function MovementChip({ movement, className = "" }: { movement: number | 
   return (
     <span
       className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[0.7rem] font-black leading-none ${
-        up ? "bg-court-soft text-court" : "bg-red-50 text-red-600"
+        up ? "bg-court-soft text-court" : "bg-rose-500/10 text-rose-300"
       } ${className}`}
       title={up ? `Up ${movement}` : `Down ${Math.abs(movement)}`}
     >

@@ -87,7 +87,7 @@ export function GameForm({
       {game ? <input type="hidden" name="gameId" value={game.id} /> : null}
       <Field name="title" label={t("gf.title")} defaultValue={game?.title} testId="game-title" wide />
       <Field name="startsAt" label={t("gf.datetime")} type="datetime-local" defaultValue={datetime} min={game ? undefined : minStartsAt} testId="game-startsAt" wide />
-      {startsAtError ? <p className="text-sm font-semibold text-red-700 sm:col-span-2">{startsAtError}</p> : null}
+      {startsAtError ? <p className="text-sm font-semibold text-rose-300 sm:col-span-2">{startsAtError}</p> : null}
 
       <label className="epci-label">
         {t("gf.city")}
@@ -147,7 +147,7 @@ export function GameForm({
           {playerLevels.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}
         </select>
       </label>
-      {!levelRangeValid ? <p className="text-sm font-semibold text-red-700 sm:col-span-2">{t("gf.err_levels")}</p> : null}
+      {!levelRangeValid ? <p className="text-sm font-semibold text-rose-300 sm:col-span-2">{t("gf.err_levels")}</p> : null}
       <ConfirmSubmitButton
         className="epci-btn-primary sm:col-span-2"
         confirmMessage={t("gf.save_confirm")}

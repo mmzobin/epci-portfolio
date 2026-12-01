@@ -1,6 +1,6 @@
 const medalStyles: Record<number, string> = {
-  1: "bg-amber-400 text-amber-950",
-  2: "bg-zinc-300 text-zinc-800",
+  1: "bg-amber-400 text-amber-200",
+  2: "bg-zinc-300 text-ink",
   3: "bg-orange-300 text-orange-950"
 };
 
@@ -19,8 +19,8 @@ export function PlaceBadge({ place, testId }: { place: number; testId?: string }
 }
 
 const rankMedal: Record<number, { grad: string; ring: string; text: string }> = {
-  1: { grad: "from-amber-300 to-amber-500", ring: "ring-amber-200", text: "text-amber-950" },
-  2: { grad: "from-zinc-200 to-zinc-400", ring: "ring-zinc-100", text: "text-zinc-800" },
+  1: { grad: "from-amber-300 to-amber-500", ring: "ring-amber-400/30", text: "text-amber-200" },
+  2: { grad: "from-zinc-200 to-zinc-400", ring: "ring-white/10", text: "text-ink" },
   3: { grad: "from-orange-300 to-orange-500", ring: "ring-orange-200", text: "text-orange-950" }
 };
 
@@ -45,7 +45,7 @@ export function RankMedal({ place, size = "md" }: { place: number; size?: "sm" |
       className={`relative flex ${dims} shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${medal.grad} font-black ${medal.text} shadow-[0_6px_16px_rgba(0,0,0,0.20)] ring-2 ${medal.ring}`}
       title={`Place ${place}`}
     >
-      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white shadow ring-1 ring-black/5">
+      <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#0e1311] shadow ring-1 ring-white/10">
         <TrophyIcon className={`h-2.5 w-2.5 ${medal.text}`} />
       </span>
       {place}
@@ -77,7 +77,7 @@ export function RankBadge({ place }: { place: number | null }) {
       >
         {place}
         {place === 1 ? (
-          <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white shadow ring-1 ring-black/5">
+          <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#0e1311] shadow ring-1 ring-white/10">
             <TrophyIcon className="h-2.5 w-2.5 text-amber-600" />
           </span>
         ) : null}

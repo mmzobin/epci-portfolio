@@ -26,7 +26,7 @@ export function MiniAppHero({ playerCount, openGames, userLevel, canCreate }: He
       <div className="relative z-10 flex flex-col gap-6">
         <div className="flex items-center gap-3">
           <Image
-            src="/brand/epci-icon.png"
+            src="/brand/ui/epci-icon.svg"
             alt="EPCI"
             width={52}
             height={52}

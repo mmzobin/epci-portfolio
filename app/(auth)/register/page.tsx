@@ -26,19 +26,19 @@ export default function RegisterPage({ searchParams }: { searchParams: { error?:
       {errorMessage ? <p className="epci-alert-error mt-3" data-testid="register-error">{errorMessage}</p> : null}
       <form action={registerAction} className="mt-5 grid gap-4 sm:grid-cols-2" data-testid="register-form">
         <label className="epci-label">
-          {t("reg.name")} <span className="text-red-600">*</span>
+          {t("reg.name")} <span className="text-rose-300">*</span>
           <input className="epci-field" name="name" required data-testid="register-name" />
         </label>
         <label className="epci-label">
-          {t("reg.last_name")} <span className="text-red-600">*</span>
+          {t("reg.last_name")} <span className="text-rose-300">*</span>
           <input className="epci-field" name="lastName" required data-testid="register-last-name" />
         </label>
         <label className="epci-label sm:col-span-2">
-          {t("reg.email")} <span className="text-red-600">*</span>
+          {t("reg.email")} <span className="text-rose-300">*</span>
           <input className="epci-field" name="email" type="email" required data-testid="register-email" />
         </label>
         <label className="epci-label sm:col-span-2">
-          {t("reg.password")} <span className="text-red-600">*</span>
+          {t("reg.password")} <span className="text-rose-300">*</span>
           <input className="epci-field" name="password" type="password" minLength={8} required data-testid="register-password" />
         </label>
         <label className="epci-label">
