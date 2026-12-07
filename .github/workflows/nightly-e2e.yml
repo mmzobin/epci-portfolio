@@ -179,3 +179,23 @@ jobs:
           curl -sS -X POST "https://api.qase.io/v1/run/${QASE_TESTOPS_PROJECT}/${RUN_ID}/complete" \
             -H "Token: ${QASE_TOKEN}" | jq -c '{status}'
           echo "Qase run: https://app.qase.io/run/${QASE_TESTOPS_PROJECT}/dashboard/${RUN_ID}" >> "$GITHUB_STEP_SUMMARY"
+
+      # Nightly summary -> n8n webhook -> IF (needs attention?) -> Telegram.
+      # Setup: docs/n8n-notifications.md. Skipped when N8N_WEBHOOK_URL is not set;
+      # a notification problem never turns the nightly red.
+      - name: Checkout scripts
+        if: always()
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+          path: repo
+
+      - name: Notify n8n
+        if: always()
+        continue-on-error: true
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          N8N_WEBHOOK_TOKEN: ${{ secrets.N8N_WEBHOOK_TOKEN }}
+          SHARDS_RESULT: ${{ needs.nightly-regression.result }}
+          QASE_RUN_ID: ${{ needs.qase-run.outputs.run_id }}
+        run: bash repo/scripts/notify-n8n.sh
