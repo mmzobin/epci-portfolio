@@ -1,0 +1,127 @@
+{
+  "name": "EPCI nightly → Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "epci-nightly",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "5c1d2f0a-1b7e-4f3a-9a10-2d7b3c4e5f01",
+      "name": "Nightly results (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "8f3e6a2c-4d1b-4e9a-b7c5-0a1f2e3d4c5b"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1a2b3c4-0001-4a5b-8c9d-000000000001",
+              "leftValue": "={{ $json.body.status }}",
+              "rightValue": "passed",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "c1a2b3c4-0002-4a5b-8c9d-000000000002",
+              "leftValue": "={{ $json.body.flaky }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "5c1d2f0a-1b7e-4f3a-9a10-2d7b3c4e5f02",
+      "name": "Needs attention?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "={{ ({ failed: '🔴', 'no-results': '⚠️' })[$json.body.status] ?? '🟡' }} EPCI nightly #{{ $json.body.run_number }}: {{ $json.body.status === 'passed' ? 'passed with flaky tests' : $json.body.status }}\nPassed {{ $json.body.passed }}/{{ $json.body.total }} · Failed {{ $json.body.failed }} · Flaky {{ $json.body.flaky }}{{ $json.body.status === 'no-results' ? '\\nNo test results were produced — check the shard jobs.' : '' }}{{ $json.body.failed_tests.length ? '\\n\\nFailed:\\n' + $json.body.failed_tests.map(t => '• ' + t).join('\\n') : '' }}{{ $json.body.flaky_tests.length ? '\\n\\nFlaky (passed on retry):\\n' + $json.body.flaky_tests.map(t => '• ' + t).join('\\n') : '' }}\n\nRun + Allure report: {{ $json.body.run_url }}{{ $json.body.qase_url ? '\\nQase: ' + $json.body.qase_url : '' }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "5c1d2f0a-1b7e-4f3a-9a10-2d7b3c4e5f03",
+      "name": "Telegram: alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [480, -100]
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=✅ EPCI nightly #{{ $json.body.run_number }}: all {{ $json.body.total }} tests passed\n{{ $json.body.run_url }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "disable_notification": true
+        }
+      },
+      "id": "5c1d2f0a-1b7e-4f3a-9a10-2d7b3c4e5f04",
+      "name": "Telegram: all green",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [480, 100]
+    }
+  ],
+  "connections": {
+    "Nightly results (Webhook)": {
+      "main": [[{ "node": "Needs attention?", "type": "main", "index": 0 }]]
+    },
+    "Needs attention?": {
+      "main": [
+        [{ "node": "Telegram: alert", "type": "main", "index": 0 }],
+        [{ "node": "Telegram: all green", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {
+    "Nightly results (Webhook)": [
+      {
+        "json": {
+          "headers": {},
+          "params": {},
+          "query": {},
+          "body": {
+            "source": "epci-nightly",
+            "run_number": 42,
+            "status": "failed",
+            "shards_result": "failure",
+            "total": 52,
+            "passed": 50,
+            "failed": 1,
+            "flaky": 1,
+            "failed_tests": ["Sample: failing test"],
+            "flaky_tests": ["Sample: flaky test"],
+            "run_url": "https://github.com/mmzobin/epci-portfolio/actions/runs/123",
+            "qase_url": null
+          }
+        }
+      }
+    ]
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

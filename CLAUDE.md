@@ -58,6 +58,8 @@ Local runs need `DATABASE_URL`/`DIRECT_URL` pointing at a **local test DB** (sam
   to GitHub Pages. `post-deploy-smoke.yml` — `@prod-smoke` against production after deploy.
 - CI uses a throwaway Postgres container; it never touches production data.
 - `jira-fix.yml` — Claude works an EPCI ticket on label `claude-fix` (see Reporting & triage).
+- Nightly summary → n8n webhook → Telegram (`scripts/notify-n8n.sh`, workflow in `docs/n8n/`,
+  setup in `docs/n8n-notifications.md`). Optional: skipped without the `N8N_WEBHOOK_URL` secret.
 - `nightly-triage.yml` — after a failed nightly (or manual dispatch with a run id) runs Claude Code with the
   `triage-regression` skill: report in the job summary, PR for test-side fixes, drafted Jira bugs. Auth is the
   owner's Claude subscription (secret `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`; shares its usage
